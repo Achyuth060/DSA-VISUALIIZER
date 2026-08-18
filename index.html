@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>DSA Visualizer</h1>
+      <p>Explore sorting, searching, stacks and queues interactively.</p>
+    </div>
+    <a class="github" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">ALGORITHMS • DATA STRUCTURES • COMPLEXITY</span>
+        <h2>See algorithms in action.</h2>
+        <p>Generate data, choose an algorithm, and watch each operation happen step by step.</p>
+      </div>
+      <div class="stats">
+        <div><strong id="operationCount">0</strong><span>Operations</span></div>
+        <div><strong id="complexity">—</strong><span>Complexity</span></div>
+      </div>
+    </section>
+
+    <section class="panel controls">
+      <div class="control-row">
+        <label>Algorithm
+          <select id="algorithm">
+            <option value="bubble">Bubble Sort</option>
+            <option value="selection">Selection Sort</option>
+            <option value="insertion">Insertion Sort</option>
+            <option value="merge">Merge Sort</option>
+            <option value="linear">Linear Search</option>
+            <option value="binary">Binary Search</option>
+          </select>
+        </label>
+        <label id="targetWrap" class="hidden">Search value
+          <input id="target" type="number" value="50" min="1" max="100">
+        </label>
+        <label>Array size
+          <input id="size" type="range" min="8" max="35" value="18">
+          <span id="sizeValue">18</span>
+        </label>
+      </div>
+      <div class="button-row">
+        <button id="generate">Generate Array</button>
+        <button id="run" class="primary">Run Algorithm</button>
+        <button id="reset">Reset</button>
+        <button id="randomTarget" class="secondary hidden">Random Target</button>
+      </div>
+    </section>
+
+    <section class="panel visualizer">
+      <div class="section-head">
+        <div>
+          <h3>Visualization</h3>
+          <p id="status">Ready. Generate an array and run an algorithm.</p>
+        </div>
+        <div class="legend">
+          <span><i class="normal"></i>Data</span>
+          <span><i class="active"></i>Comparing</span>
+          <span><i class="found"></i>Found / Sorted</span>
+        </div>
+      </div>
+      <div id="bars" class="bars"></div>
+    </section>
+
+    <section class="panel explanation">
+      <h3>How it works</h3>
+      <div class="cards">
+        <article><h4 id="algoTitle">Bubble Sort</h4><p id="algoDescription">Repeatedly compares adjacent values and swaps them when they are in the wrong order.</p></article>
+        <article><h4>Time Complexity</h4><p id="algoComplexity">Best: O(n) • Average: O(n²) • Worst: O(n²)</p></article>
+        <article><h4>Space Complexity</h4><p id="spaceComplexity">O(1) auxiliary space</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built with HTML5, CSS3 & JavaScript • Educational DSA project</footer>
+  <script src="script.js"></script>
+</body>
+</html>
